@@ -77,6 +77,24 @@ public interface IBaritone {
     IFarmProcess getFarmProcess();
 
     /**
+     * @return The {@link IFarmLegitProcess} V1 instance
+     * @see IFarmLegitProcess
+     */
+    IFarmLegitProcess getFarmLegitV1Process();
+
+    /**
+     * @return The {@link IFarmLegitProcess} V2 instance
+     * @see IFarmLegitProcess
+     */
+    IFarmLegitProcess getFarmLegitV2Process();
+
+    /**
+     * @return The {@link IFarmLegitProcess} V3 instance
+     * @see IFarmLegitProcess
+     */
+    IFarmLegitProcess getFarmLegitV3Process();
+
+    /**
      * @return The {@link ICustomGoalProcess} instance
      * @see ICustomGoalProcess
      */

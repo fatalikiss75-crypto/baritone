@@ -24,6 +24,7 @@ import baritone.api.behavior.IBehavior;
 import baritone.api.event.listener.IEventBus;
 import baritone.api.process.IBaritoneProcess;
 import baritone.api.process.IElytraProcess;
+import baritone.api.process.IFarmLegitProcess;
 import baritone.api.utils.IPlayerContext;
 import baritone.behavior.*;
 import baritone.cache.WorldProvider;
@@ -78,6 +79,9 @@ public class Baritone implements IBaritone {
     private final BuilderProcess builderProcess;
     private final ExploreProcess exploreProcess;
     private final FarmProcess farmProcess;
+    private final FarmLegitV1Process farmLegitV1Process;
+    private final FarmLegitV2Process farmLegitV2Process;
+    private final FarmLegitV3Process farmLegitV3Process;
     private final InventoryPauserProcess inventoryPauserProcess;
     private final IElytraProcess elytraProcess;
 
@@ -121,6 +125,9 @@ public class Baritone implements IBaritone {
             this.builderProcess          = this.registerProcess(BuilderProcess::new);
             this.exploreProcess          = this.registerProcess(ExploreProcess::new);
             this.farmProcess             = this.registerProcess(FarmProcess::new);
+            this.farmLegitV1Process      = this.registerProcess(FarmLegitV1Process::new);
+            this.farmLegitV2Process      = this.registerProcess(FarmLegitV2Process::new);
+            this.farmLegitV3Process      = this.registerProcess(FarmLegitV3Process::new);
             this.inventoryPauserProcess  = this.registerProcess(InventoryPauserProcess::new);
             this.elytraProcess           = this.registerProcess(ElytraProcess::create);
             this.registerProcess(BackfillProcess::new);
@@ -206,6 +213,18 @@ public class Baritone implements IBaritone {
         return this.farmProcess;
     }
 
+    public FarmLegitV1Process getFarmLegitV1Process() {
+        return this.farmLegitV1Process;
+    }
+
+    public FarmLegitV2Process getFarmLegitV2Process() {
+        return this.farmLegitV2Process;
+    }
+
+    public FarmLegitV3Process getFarmLegitV3Process() {
+        return this.farmLegitV3Process;
+    }
+
     public InventoryPauserProcess getInventoryPauserProcess() {
         return this.inventoryPauserProcess;
     }
@@ -238,6 +257,21 @@ public class Baritone implements IBaritone {
     @Override
     public IElytraProcess getElytraProcess() {
         return this.elytraProcess;
+    }
+
+    @Override
+    public IFarmLegitProcess getFarmLegitV1Process() {
+        return this.farmLegitV1Process;
+    }
+
+    @Override
+    public IFarmLegitProcess getFarmLegitV2Process() {
+        return this.farmLegitV2Process;
+    }
+
+    @Override
+    public IFarmLegitProcess getFarmLegitV3Process() {
+        return this.farmLegitV3Process;
     }
 
     @Override

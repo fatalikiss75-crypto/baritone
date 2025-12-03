@@ -999,6 +999,87 @@ public final class Settings {
     public final Setting<Integer> farmMaxScanSize = new Setting<>(256);
 
     /**
+     * Enable legit farming modes for anti-cheat bypass
+     */
+    public final Setting<Boolean> farmLegitEnabled = new Setting<>(false);
+
+    /**
+     * Current legit farming mode (1, 2, 3, etc.)
+     */
+    public final Setting<Integer> farmLegitMode = new Setting<>(1);
+
+    /**
+     * Farm only nether wart in legit mode
+     */
+    public final Setting<Boolean> farmLegitNetherWartOnly = new Setting<>(true);
+
+    /**
+     * Humanity level for legit farming behavior (0-100)
+     * Higher values make behavior more human-like with more random delays
+     */
+    public final Setting<Integer> farmLegitHumanityLevel = new Setting<>(75);
+
+    /**
+     * Minimum delay between actions in ticks (legit mode)
+     */
+    public final Setting<Integer> farmLegitMinDelay = new Setting<>(2);
+
+    /**
+     * Maximum delay between actions in ticks (legit mode)
+     */
+    public final Setting<Integer> farmLegitMaxDelay = new Setting<>(8);
+
+    /**
+     * Chance to "miss" a click and retry (percentage)
+     */
+    public final Setting<Integer> farmLegitMissChance = new Setting<>(5);
+
+    /**
+     * Chance to take a break between actions (percentage)
+     */
+    public final Setting<Integer> farmLegitBreakChance = new Setting<>(10);
+
+    /**
+     * Minimum break duration in ticks
+     */
+    public final Setting<Integer> farmLegitMinBreakDuration = new Setting<>(20);
+
+    /**
+     * Maximum break duration in ticks
+     */
+    public final Setting<Integer> farmLegitMaxBreakDuration = new Setting<>(60);
+
+    /**
+     * Enable random head movements while farming
+     */
+    public final Setting<Boolean> farmLegitRandomHeadMovements = new Setting<>(true);
+
+    /**
+     * Enable slight position adjustments to look more natural
+     */
+    public final Setting<Boolean> farmLegitSlightPositionAdjustments = new Setting<>(true);
+
+    /**
+     * Maximum distance for slight position adjustments
+     */
+    public final Setting<Double> farmLegitMaxAdjustmentDistance = new Setting<>(0.3);
+
+    /**
+     * Chance to occasionally look away from target (percentage)
+     */
+    public final Setting<Integer> farmLegitLookAwayChance = new Setting<>(15);
+
+    /**
+     * Enable "tired" behavior - longer delays over time
+     */
+    public final Setting<Boolean> farmLegitTiredSimulation = new Setting<>(true);
+
+    /**
+     * Enable tool switching simulation for realism
+     */
+    public final Setting<Boolean> farmLegitToolSwitchSimulation = new Setting<>(true);
+
+    /**
      * When the cache scan gives less blocks than the maximum threshold (but still above zero), scan the main world too.
      * <p>
      * Only if you have a beefy CPU and automatically mine blocks that are in cache
